@@ -1,0 +1,18 @@
+[
+  {
+    "teacher_id": "T-ALTU-01",
+    "teacher_title": "Dr",
+    "teacher_first_name": "Alan",
+    "teacher_last_name": "Turing",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {
+        "qualification_id": "MATH-111"
+      }
+    ]
+  }
+]
