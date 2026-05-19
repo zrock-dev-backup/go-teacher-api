@@ -1,16 +1,18 @@
 package handlers
 
 import (
+	"net/http"
+	"strconv"
+
 	"github.com/gin-gonic/gin"
 	"github.com/mock/go-oneroster-mock/internal/models"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
-	"net/http"
 )
 
 // BasicTeacherResponse A response
 type BasicTeacherResponse struct {
-	ID        string `json:"teacher_id"`
+	ID        int    `json:"teacher_id"`
 	Title     string `json:"teacher_title"`
 	FirstName string `json:"teacher_first_name"`
 	LastName  string `json:"teacher_last_name"`
@@ -51,7 +53,7 @@ func (h *Handler) CreateTeacher(c *gin.Context) {
 		return
 	}
 
-	span.SetAttributes(attribute.String("audit.resource.teacher_id", req.ID))
+	span.SetAttributes(attribute.Int("audit.resource.teacher_id", req.ID))
 	span.SetAttributes(attribute.Bool("audit.success", true))
 	c.JSON(http.StatusCreated, req)
 }
@@ -74,8 +76,16 @@ func (h *Handler) UpdateTeacher(c *gin.Context) {
 	id := c.Param("id")
 	span.SetAttributes(attribute.String("audit.resource.teacher_id", id))
 
+	i, err := strconv.Atoi(id)
+	if err != nil {
+		span.RecordError(err)
+		span.SetAttributes(attribute.Bool("audit.success", false))
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ID format"})
+		return
+	}
+
 	snapshot := h.Repo.GetSnapshot()
-	existing, exists := snapshot.TeacherMap[id]
+	existing, exists := snapshot.TeacherMap[i]
 	if !exists || existing.IsDeleted {
 		span.RecordError(nil, trace.WithAttributes(attribute.String("error.msg", "teacher not found")))
 		span.SetAttributes(attribute.Bool("audit.success", false))
@@ -92,10 +102,10 @@ func (h *Handler) UpdateTeacher(c *gin.Context) {
 	}
 
 	// Protect the ID and IsDeleted flag from being overwritten
-	req.ID = id
+	req.ID = i
 	req.IsDeleted = existing.IsDeleted
 
-	err := h.Repo.UpdateTeacher(req)
+	err = h.Repo.UpdateTeacher(req)
 	if err != nil {
 		span.SetAttributes(attribute.Bool("audit.success", false))
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not create teacher"})
@@ -121,9 +131,16 @@ func (h *Handler) DeleteTeacher(c *gin.Context) {
 
 	id := c.Param("id")
 	span.SetAttributes(attribute.String("audit.resource.teacher_id", id))
+	i, err := strconv.Atoi(id)
+	if err != nil {
+		span.RecordError(err)
+		span.SetAttributes(attribute.Bool("audit.success", false))
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ID format"})
+		return
+	}
 
 	snapshot := h.Repo.GetSnapshot()
-	existing, exists := snapshot.TeacherMap[id]
+	existing, exists := snapshot.TeacherMap[i]
 	if !exists || existing.IsDeleted {
 		span.RecordError(nil, trace.WithAttributes(attribute.String("error.msg", "teacher not found")))
 		span.SetAttributes(attribute.Bool("audit.success", false))
@@ -133,7 +150,7 @@ func (h *Handler) DeleteTeacher(c *gin.Context) {
 
 	// This method should simply set IsDeleted to true for this teacher ID.
 	// e.g., h.Repo.SoftDeleteTeacher(id)
-	err := h.Repo.DeleteTeacher(id)
+	err = h.Repo.DeleteTeacher(i)
 	if err != nil {
 		span.SetAttributes(attribute.Bool("audit.success", false))
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not create teacher"})
@@ -197,7 +214,15 @@ func (h *Handler) GetTeacher(c *gin.Context) {
 	span.SetAttributes(attribute.String("audit.resource.teacher_id", id))
 	snapshot := h.Repo.GetSnapshot()
 
-	teacherResp, exists := snapshot.TeacherMap[id]
+	i, err := strconv.Atoi(id)
+	if err != nil {
+		span.RecordError(err)
+		span.SetAttributes(attribute.Bool("audit.success", false))
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ID format"})
+		return
+	}
+
+	teacherResp, exists := snapshot.TeacherMap[i]
 	// Also check if the record is soft-deleted
 	if !exists || teacherResp.IsDeleted {
 		span.RecordError(nil, trace.WithAttributes(attribute.String("error.msg", "teacher not found")))

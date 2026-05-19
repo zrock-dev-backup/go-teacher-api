@@ -31,7 +31,7 @@ import (
 func main() {
 
 	// 0. Initialize Telemetry
-	shutdown := telemetry.InitTracer("academic-mock-api", "1.0.0")
+	shutdown := telemetry.InitTracer("teacher-api", "1.0.0")
 	defer func() {
 		if err := shutdown(context.Background()); err != nil {
 			log.Printf("Error shutting down tracer: %v", err)

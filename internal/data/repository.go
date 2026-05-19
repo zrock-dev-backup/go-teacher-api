@@ -3,16 +3,17 @@ package data
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/mock/go-oneroster-mock/internal/models"
 	"os"
 	"sync/atomic"
+
+	"github.com/mock/go-oneroster-mock/internal/models"
 )
 
 type Snapshot struct {
 	Teachers []models.Teacher
 
 	// O(1) Lookup Indexes
-	TeacherMap map[string]*models.Teacher
+	TeacherMap map[int]*models.Teacher
 }
 
 type Repository struct {
@@ -35,7 +36,7 @@ func (r *Repository) LoadFromFiles(pathToFile string) error {
 	}
 
 	// 2. Create indexes
-	teacherMap := make(map[string]*models.Teacher)
+	teacherMap := make(map[int]*models.Teacher)
 
 	for i := range teachers {
 		teacherMap[teachers[i].ID] = &teachers[i]
@@ -43,7 +44,8 @@ func (r *Repository) LoadFromFiles(pathToFile string) error {
 
 	// 3. Atomic Swap
 	newSnapshot := &Snapshot{
-		Teachers: teachers,
+		Teachers:   teachers,
+		TeacherMap: teacherMap,
 	}
 	r.state.Store(newSnapshot)
 	return nil
@@ -54,7 +56,7 @@ func (r *Repository) GetSnapshot() *Snapshot {
 }
 
 // GetTeacher retrieves a single teacher by ID. Returns by value to prevent snapshot mutation.
-func (r *Repository) GetTeacher(id string) (models.Teacher, bool) {
+func (r *Repository) GetTeacher(id int) (models.Teacher, bool) {
 	snapshot := r.GetSnapshot()
 	if snapshot == nil {
 		return models.Teacher{}, false
@@ -106,7 +108,7 @@ func (r *Repository) updateSnapshot(mutate func(teachers []models.Teacher) ([]mo
 		// Rebuild the index for O(1) lookups
 		newSnapshot := &Snapshot{
 			Teachers:   newTeachers,
-			TeacherMap: make(map[string]*models.Teacher),
+			TeacherMap: make(map[int]*models.Teacher),
 		}
 		for i := range newSnapshot.Teachers {
 			newSnapshot.TeacherMap[newSnapshot.Teachers[i].ID] = &newSnapshot.Teachers[i]
@@ -156,12 +158,12 @@ func (r *Repository) UpdateTeacher(teacher models.Teacher) error {
 }
 
 // DeleteTeacher performs a soft delete on a teacher.
-func (r *Repository) DeleteTeacher(id string) error {
+func (r *Repository) DeleteTeacher(id int) error {
 	return r.updateSnapshot(func(teachers []models.Teacher) ([]models.Teacher, error) {
 		for i, t := range teachers {
 			if t.ID == id {
 				if t.IsDeleted {
-					return nil, fmt.Errorf("teacher with ID '%s' not found", id)
+					return nil, fmt.Errorf("teacher with ID %s not found", id)
 				}
 				// Mark as soft deleted
 				teachers[i].IsDeleted = true

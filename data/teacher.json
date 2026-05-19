@@ -1,18 +1,205 @@
 [
   {
-    "teacher_id": "T-ALTU-01",
+    "teacher_id": 1,
     "teacher_title": "Dr",
-    "teacher_first_name": "Alan",
-    "teacher_last_name": "Turing",
+    "teacher_first_name": "Alice",
+    "teacher_last_name": "Newton",
     "teacher_timezone": "America/New_York",
     "employment_type": {
       "employment_type_id": "FT-PROF",
       "employment_type_name": "Full-Time Professor"
     },
     "teacher_qualifications": [
-      {
-        "qualification_id": "MATH-111"
-      }
+      {"qualification_id": "MATH-111"},
+      {"qualification_id": "MATH-112"},
+      {"qualification_id": "MATH-113"},
+      {"qualification_id": "MATH-124"},
+      {"qualification_id": "MATH-126"},
+      {"qualification_id": "MATH-233"}
+    ]
+  },
+  {
+    "teacher_id": 2,
+    "teacher_title": "Dr",
+    "teacher_first_name": "Brian",
+    "teacher_last_name": "Knuth",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "CSPR-111"},
+      {"qualification_id": "CSPR-124"},
+      {"qualification_id": "CSPR-231"},
+      {"qualification_id": "CSPR-244"},
+      {"qualification_id": "CSPR-351"},
+      {"qualification_id": "CSPR-364"},
+      {"qualification_id": "CSPR-366"},
+      {"qualification_id": "CSPR-471"}
+    ]
+  },
+  {
+    "teacher_id": 3,
+    "teacher_title": "Prof",
+    "teacher_first_name": "Clara",
+    "teacher_last_name": "Torvalds",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "CSDB-112"},
+      {"qualification_id": "CSDB-125"},
+      {"qualification_id": "CSSD-113"},
+      {"qualification_id": "CSSD-125"},
+      {"qualification_id": "CSSD-232"},
+      {"qualification_id": "CSSD-245"},
+      {"qualification_id": "CSSD-352"},
+      {"qualification_id": "CSSD-365"}
+    ]
+  },
+  {
+    "teacher_id": 4,
+    "teacher_title": "Dr",
+    "teacher_first_name": "David",
+    "teacher_last_name": "Hopper",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "CSOS-112"},
+      {"qualification_id": "CSOS-124"},
+      {"qualification_id": "CSNT-232"},
+      {"qualification_id": "CSNT-245"},
+      {"qualification_id": "CSAR-351"},
+      {"qualification_id": "CSAR-364"},
+      {"qualification_id": "CSAR-484"},
+      {"qualification_id": "CSAR-486"}
+    ]
+  },
+  {
+    "teacher_id": 5,
+    "teacher_title": "Prof",
+    "teacher_first_name": "Emily",
+    "teacher_last_name": "Clark",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "PT-LECT",
+      "employment_type_name": "Part-Time Lecturer"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "COMM-118"},
+      {"qualification_id": "COMM-127"},
+      {"qualification_id": "WRIT-219"},
+      {"qualification_id": "WRIT-229"},
+      {"qualification_id": "HIST-111"}
+    ]
+  },
+  {
+    "teacher_id": 6,
+    "teacher_title": "Dr",
+    "teacher_first_name": "Frank",
+    "teacher_last_name": "Nguyen",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "CSSQ-231"},
+      {"qualification_id": "CSSQ-233"},
+      {"qualification_id": "CSSQ-246"},
+      {"qualification_id": "CSAL-244"},
+      {"qualification_id": "CSAL-351"},
+      {"qualification_id": "CSDS-352"},
+      {"qualification_id": "CSIO-353"},
+      {"qualification_id": "CSAI-353"}
+    ]
+  },
+  {
+    "teacher_id": 7,
+    "teacher_title": "Prof",
+    "teacher_first_name": "Grace",
+    "teacher_last_name": "Patel",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "CSUX-364"},
+      {"qualification_id": "CSWB-366"},
+      {"qualification_id": "CSSA-366"},
+      {"qualification_id": "CSWB-473"},
+      {"qualification_id": "CSRP-471"},
+      {"qualification_id": "CSRP-472"},
+      {"qualification_id": "CSRP-484"},
+      {"qualification_id": "CSRP-486"}
+    ]
+  },
+  {
+    "teacher_id": 8,
+    "teacher_title": "Prof",
+    "teacher_first_name": "Isabella",
+    "teacher_last_name": "Morales",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "FT-PROF",
+      "employment_type_name": "Full-Time Professor"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "ESP 1"},
+      {"qualification_id": "ESP 2"},
+      {"qualification_id": "ESP 3"},
+      {"qualification_id": "ESP 4"},
+      {"qualification_id": "ESP 5"},
+      {"qualification_id": "ESP 6"}
+    ]
+  },
+  {
+    "teacher_id": 9,
+    "teacher_title": "Instructor",
+    "teacher_first_name": "Juan",
+    "teacher_last_name": "Rojas",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "PT-LECT",
+      "employment_type_name": "Part-Time Lecturer"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "ESP-Lab M2L2"},
+      {"qualification_id": "ESP-Lab M3L1"},
+      {"qualification_id": "ESP-Lab M3L2"},
+      {"qualification_id": "ESP-Lab M4L1"},
+      {"qualification_id": "ESP-Lab M4L2"},
+      {"qualification_id": "ESP-Lab M5L2"}
+    ]
+  },
+  {
+    "teacher_id": 10,
+    "teacher_title": "Instructor",
+    "teacher_first_name": "Lucia",
+    "teacher_last_name": "Fernandez",
+    "teacher_timezone": "America/New_York",
+    "employment_type": {
+      "employment_type_id": "PT-LECT",
+      "employment_type_name": "Part-Time Lecturer"
+    },
+    "teacher_qualifications": [
+      {"qualification_id": "ESP-Lab M6"},
+      {"qualification_id": "ESP-Lab M7"},
+      {"qualification_id": "ESP-Lab M9"},
+      {"qualification_id": "ESP-Lab M10"},
+      {"qualification_id": "ESP-Lab M12"},
+      {"qualification_id": "ESP-Lab M13"},
+      {"qualification_id": "ESP-Lab M14"},
+      {"qualification_id": "ESP-Lab M16"},
+      {"qualification_id": "ESP-Lab M16b"},
+      {"qualification_id": "ESP-Lab M17"}
     ]
   }
 ]

@@ -1,7 +1,7 @@
 package models
 
 type Teacher struct {
-	ID             string          `json:"teacher_id"`
+	ID             int             `json:"teacher_id"`
 	Title          string          `json:"teacher_title"`
 	FirstName      string          `json:"teacher_first_name"`
 	LastName       string          `json:"teacher_last_name"`
